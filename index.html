@@ -3,47 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Growler — Compare ride fares on iPhone</title>
-  <meta name="description" content="Check ride estimates side by side, compare pickup times and choose where to book. Get support and learn how Growler handles your data.">
-  <link rel="stylesheet" href="site.css">
+  <title>Growler — Compare rideshare fares and pickup times on iPhone</title>
+  <meta name="description" content="Compare estimated fares and pickup times across Uber, Lyft, Empower, Throo and Curb. Connect your ride apps on iPhone and check your first five trips free.">
+  <link rel="canonical" href="https://trygrowler.app/">
+  <meta name="theme-color" content="#faf9f3">
+  <meta property="og:title" content="Growler — Five apps. One search.">
+  <meta property="og:description" content="Compare fares and pickup times from your connected ride apps. Try five trip checks free on iPhone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://trygrowler.app/">
+  <meta property="og:image" content="https://trygrowler.app/media-city.jpg">
+  <meta property="og:image:alt" content="Three cars on a golden city street beneath a map pin">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="home.css">
   <link rel="icon" href="growler.png">
+  <link rel="apple-touch-icon" href="growler.png">
+  <script src="fares.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="./"><img src="growler.png" width="42" height="42" alt="">Growler</a>
-    <nav aria-label="Main"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a></nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="growler.png" alt="" width="44" height="44">Growler</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="./guides/">Ride guides</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="get" href="#sample">Try demo <span aria-hidden="true">↓</span></a>
   </header>
-  <main>
-    <section class="hero">
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
       <div class="intro">
-        <h1>One trip.<br>More rides<span>.</span></h1>
-        <p>See fares and pickup times from your connected ride apps side by side. Choose a ride, then book with the provider.</p>
-        <a class="button" href="#how">How it works <span aria-hidden="true">↓</span></a>
+        <p class="kicker">
+          <svg width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path d="M5 7h45" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="28" cy="7" r="3" fill="#faf9f3" stroke="currentColor" stroke-width="2"/><rect x="44" y="1" width="12" height="12" rx="2" fill="currentColor"/></svg>
+          Coming soon to iPhone
+        </p>
+        <h1 id="headline">Five apps.<br><span>One search.<svg viewBox="0 0 500 36" preserveAspectRatio="none" aria-hidden="true"><path d="M4 23Q215 -10 479 9L497 20Q272 12 11 34Z" fill="currentColor"/></svg></span></h1>
+        <p class="lead">Compare fares and pickup times from Uber, Lyft, Empower, Throo and Curb. Connect the apps you use, then book in the one you choose.</p>
+        <div class="install">
+          <div>
+            <a class="button" href="#sample">
+              Compare sample fares <span aria-hidden="true">↓</span>
+            </a>
+            <p>5 free checks · Unlimited for $1.99/month</p>
+          </div>
+        </div>
       </div>
-      <figure aria-label="Sample fares for the same trip">
-        <div class="fares">
-          <div class="label">Standard <small>Sample fares</small></div>
-          <div class="row"><strong>Lyft</strong><span>4 min</span><b>$18.22</b></div>
-          <div class="row"><strong>Throo</strong><span>5 min</span><b>$19.45</b></div>
-          <div class="row"><strong>Uber</strong><span>3 min</span><b>$20.80</b></div>
-          <div class="row"><strong>Empower</strong><span>6 min</span><b>$21.50</b></div>
-          <div class="row"><strong>Curb</strong><span>2 min</span><b>$22.75</b></div>
+
+      <figure id="sample" class="demo" aria-labelledby="demo-title">
+        <figcaption id="demo-title"><span>Sample trip</span><strong>Grand Central <span aria-hidden="true">→</span><span class="sr">to</span> The Met</strong></figcaption>
+        <img class="city" src="media-city.jpg" alt="" width="1320" height="880" fetchpriority="high">
+        <div class="results">
+          <div class="sort" role="group" aria-label="Sort sample rides" hidden>
+            <button type="button" data-order="fare" aria-pressed="true">Lowest fare</button>
+            <button type="button" data-order="wait" aria-pressed="false">Fastest pickup</button>
+          </div>
+          <p class="sr" role="status"></p>
+          <table data-order="fare">
+            <caption class="sr">Sample fares and pickup times for standard rides</caption>
+            <thead><tr><th scope="col">Standard</th><th scope="col">Pickup</th><th scope="col">Estimate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><img src="media-lyft.png" width="32" height="32" alt="">Lyft</th><td>4 min</td><td>$18.22</td></tr>
+              <tr><th scope="row"><img src="media-throo.png" width="32" height="32" alt="">Throo</th><td>5 min</td><td>$19.45</td></tr>
+              <tr><th scope="row"><img src="media-uber.png" width="32" height="32" alt="">Uber</th><td>3 min</td><td>$20.80</td></tr>
+              <tr><th scope="row"><img src="media-empower.png" width="32" height="32" alt="">Empower</th><td>6 min</td><td>$21.50</td></tr>
+              <tr><th scope="row"><img src="media-curb.png" width="32" height="32" alt="">Curb</th><td>2 min</td><td>$22.75</td></tr>
+            </tbody>
+          </table>
         </div>
       </figure>
     </section>
-    <section id="how">
-      <h2>How it works</h2>
-      <ol>
-        <li><h3>Connect your apps</h3><p>Choose which accounts to connect in Growler on iPhone. You can sign out of any of them in Settings.</p></li>
-        <li><h3>Check a trip</h3><p>Enter a pickup and destination to compare estimates. Filter by seats if you’re traveling with a group.</p></li>
-        <li><h3>Choose your ride</h3><p>Open the provider to check the final fare, pickup and ride type before you book.</p></li>
-      </ol>
+
+    <section class="tour" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">From “where to?” to a ride.</h2>
+        <ol role="list">
+          <li>
+            <h3>Connect your apps</h3>
+            <p>Sign in to the ride services you use. Connect two or more to compare them.</p>
+            <div class="screen"><img src="media-home.jpg" width="640" height="1391" alt="Growler home with destination search, favorite places and recent trips" loading="lazy"></div>
+          </li>
+          <li>
+            <h3>Enter one trip</h3>
+            <p>Set your pickup and destination once. Check the route, drive time and distance.</p>
+            <div class="screen"><img src="media-map.jpg" width="640" height="1391" alt="A route from Grand Central Terminal to The Met on the Growler map" loading="lazy"></div>
+          </li>
+          <li>
+            <h3>Pick your ride</h3>
+            <p>Filter by seats and compare like rides. Open the provider to confirm the price and book.</p>
+            <div class="screen"><img src="media-seats.jpg" width="640" height="1391" alt="Sample XL fares with the filter set to six or more seats" loading="lazy"></div>
+          </li>
+        </ol>
+      </div>
     </section>
-    <section class="help">
-      <div><h2>Need a hand?</h2><p>Find answers about free checks, subscriptions and account connections.</p></div>
-      <a class="button" href="support/">Get support <span aria-hidden="true">↗</span></a>
+
+    <section class="pricing wrap" id="pricing" aria-labelledby="price-title">
+      <div>
+        <p class="kicker">Pricing</p>
+        <h2 id="price-title">Your first five checks are free.</h2>
+        <p>A new trip uses one check when at least one fare comes back. Compare all five services in a single check. If no fares come back, you keep it.</p>
+        <p>After five checks, you can choose <strong>Growler Unlimited for $1.99/month</strong> in the U.S. Your free checks never start a subscription.</p>
+        <a class="button" href="./guides/">Explore NYC ride guides <span aria-hidden="true">↗</span></a>
+        <p class="terms">Subscriptions renew monthly until canceled. Manage in your Apple Account. Pay for rides separately with the provider. <a href="terms/">Terms of Use</a></p>
+      </div>
+      <img src="media-night.jpg" width="1920" height="823" alt="" loading="lazy">
+    </section>
+
+    <section class="questions wrap" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title">Ride questions?</h2>
+        <p><a href="./guides/">Read the ride guides</a> or <a href="support/">get support</a>.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Do I need five accounts?</summary>
+          <p>No. You only need an account with a service you want to check. There’s no separate Growler login. Ride options depend on location and provider availability.</p>
+        </details>
+        <details>
+          <summary>Who sees my trip details?</summary>
+          <p>Each connected, enabled ride service can receive your pickup and destination when you check a trip, even if you don’t book. You can enter your pickup manually. Apple Maps also processes map, search and directions requests.</p>
+          <p>Disable a service under Your Ride Apps or sign out under Accounts in Growler Settings. Read our <a href="privacy/">Privacy Policy</a> for details.</p>
+        </details>
+        <details>
+          <summary>Can I refresh a fare for free?</summary>
+          <p>Yes. Refreshing the last trip that returned a fare while it’s still open uses no extra checks. The five free checks are a one-time allowance.</p>
+        </details>
+        <details>
+          <summary>Can the price change?</summary>
+          <p>Yes. Fares, pickup times and seats are estimates. You may need to re-enter your route or choose a ride type in the provider’s app. Confirm the trip details and final price there before booking.</p>
+        </details>
+        <details>
+          <summary>How do I cancel Growler Unlimited?</summary>
+          <p>Choose Manage Subscription in Growler Settings or open <a href="https://apps.apple.com/account/subscriptions">Apple subscriptions</a>. Cancel at least 24 hours before renewal to avoid the next charge.</p>
+        </details>
+      </div>
     </section>
   </main>
-  <footer><span>© 2026 Growler</span><nav aria-label="Footer"><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Use</a><a href="support/">Support</a></nav></footer>
+  <footer class="wrap">
+    <div><a class="brand" href="./"><img src="growler.png" width="32" height="32" alt="">Growler</a>
+      <nav aria-label="Footer"><a href="./guides/">Ride guides</a><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Use</a><a href="support/">Support</a></nav>
+    </div>
+    <p>© 2026 Growler. Independent comparison app. Ride service names and marks belong to their respective owners.</p>
+  </footer>
 </body>
 </html>
